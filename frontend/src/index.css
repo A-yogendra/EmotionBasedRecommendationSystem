@@ -1,13 +1,23 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --color-bg: #f4f2ee;
+  --color-surface: #ffffff;
+  --color-ink: #1a1714;
+  --color-ink-2: #4f4a44;
+  --color-ink-3: #6f6962;
+  --color-line: #e4e0d9;
+  --color-brand: #3730a3;
+  --color-brand-soft: #e0e7ff;
+  --color-danger: #b42318;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@layer base {
+  body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  ::selection { background: var(--color-brand-soft); }
+  input, select, textarea { font: inherit; }
 }
+@utility tabular { font-variant-numeric: tabular-nums; }
